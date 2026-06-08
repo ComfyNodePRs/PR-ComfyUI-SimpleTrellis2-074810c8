@@ -1,0 +1,237 @@
+{
+  "id": "30c0b288-8ad5-4d97-99f0-b897052800a0",
+  "revision": 0,
+  "last_node_id": 64,
+  "last_link_id": 66,
+  "nodes": [
+    {
+      "id": 64,
+      "type": "Preview3D",
+      "pos": [
+        934.2191617816657,
+        952.9033541193794
+      ],
+      "size": [
+        400,
+        550
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "camera_info",
+          "shape": 7,
+          "type": "LOAD3D_CAMERA",
+          "link": null
+        },
+        {
+          "name": "bg_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "model_file",
+          "type": "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+          "widget": {
+            "name": "model_file"
+          },
+          "link": 66
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.24.0",
+        "Node name for S&R": "Preview3D",
+        "Last Time Model File": "/root/tangfan/code/ComfyUI/output/trellis2_1780902052021_s77245635228394.glb",
+        "Resource Folder": "tangfan/code/ComfyUI/output",
+        "Camera Config": {
+          "cameraType": "perspective",
+          "fov": 75,
+          "state": {
+            "position": {
+              "x": -2.5358066865881694,
+              "y": 0.6300441630631204,
+              "z": 1.4756790772425619
+            },
+            "target": {
+              "x": 0.00017751753330230713,
+              "y": -0.0005447268486022949,
+              "z": -0.00005665421485900879
+            },
+            "zoom": 1,
+            "cameraType": "perspective"
+          }
+        },
+        "Model Config": {
+          "upDirection": "original",
+          "materialMode": "original",
+          "showSkeleton": false,
+          "gizmo": {
+            "enabled": false,
+            "mode": "translate",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        }
+      },
+      "widgets_values": [
+        "/root/tangfan/code/ComfyUI/output/trellis2_1780902052021_s77245635228394.glb",
+        ""
+      ]
+    },
+    {
+      "id": 32,
+      "type": "LoadImage",
+      "pos": [
+        266.7675444493176,
+        1016.9498645969089
+      ],
+      "size": [
+        270,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            57
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.24.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "test (61).png",
+        "image"
+      ]
+    },
+    {
+      "id": 54,
+      "type": "SimpleTrellis2ImageToGLB",
+      "pos": [
+        563.1037712391877,
+        980.2676196859876
+      ],
+      "size": [
+        342.562109375,
+        482
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 57
+        }
+      ],
+      "outputs": [
+        {
+          "name": "glb_path",
+          "type": "STRING",
+          "links": [
+            66
+          ]
+        },
+        {
+          "name": "preprocessed_image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SimpleTrellis2ImageToGLB"
+      },
+      "widgets_values": [
+        "models/trellis2",
+        "1024_cascade",
+        true,
+        12,
+        7.5,
+        7.5,
+        1,
+        49152,
+        2048,
+        500000,
+        true,
+        true,
+        true,
+        false,
+        "trellis2",
+        200542225729775,
+        "randomize"
+      ]
+    }
+  ],
+  "links": [
+    [
+      57,
+      32,
+      0,
+      54,
+      0,
+      "IMAGE"
+    ],
+    [
+      66,
+      54,
+      0,
+      64,
+      2,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0610764609500019,
+      "offset": [
+        -56.18287443485107,
+        -662.9490975824103
+      ]
+    },
+    "ue_links": [],
+    "frontendVersion": "1.44.19",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
